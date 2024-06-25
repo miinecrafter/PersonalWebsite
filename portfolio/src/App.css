@@ -30,10 +30,10 @@
 }
 
 .personal-desc-two{
+  z-index: 1;
   width: 43vw;
   height: 30vh;
   font-weight: 600;
-  position: fixed;
   margin-left: 50vw;
   margin-top: 48vh;
   font-family: monospace;
@@ -43,17 +43,12 @@
   top: 0%;  /* Adjust as needed */
   left: 0%; /* Adjust as needed */
 }
-.center-img{
-  position: relative;
-  margin: auto;
-}
-.img-size{
-  
-  display: inline;
-  width: 13vw;
-  height: 13vw;
-  margin-left: 4vw;
-}
 .flex{
   display: flex;
+}
+.set-absolute{
+  position: absolute;
+}
+.set-fixed{
+  position: fixed;
 }

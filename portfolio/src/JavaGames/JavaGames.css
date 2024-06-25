@@ -8,6 +8,9 @@
     font-size: 7vw;
     margin-bottom: 5vh;
   }
+  .hexGame-link{
+    margin-bottom: 20vh;
+  }
   a:link{
     color: black;
   }
@@ -33,6 +36,9 @@
   .panic{
     width: 40vw;
     height: auto;
+  }
+  .game-desc{
+    font-size: 2vw;
   }
 /* 
   width: 40vw;

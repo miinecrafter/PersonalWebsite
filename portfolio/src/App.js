@@ -17,6 +17,7 @@ import expressImg from './images/express.png';
 import nodeLogo from './images/Nodejs_logo.svg';
 import sqlLogo from './images/Sql_data_base_with_logo.png'
 import postmanImg from './images/postman.webp';
+import bootLogo from './images/bootstrapLogo.png';
 
 import node1 from './images/node1.png';
 import node2 from './images/node2.png';
@@ -55,7 +56,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const nextClip = scroll - ((249 / 100) * docHeight);
+    const nextClip = scroll - ((222 / 100) * docHeight);
     if(nextClip <= 0){
       setDescTwo(.3 * docHeight);
     }
@@ -87,10 +88,10 @@ function App() {
           <JavaGames />
         </Fade>
         
-        <p className="personal-desc-two" style={{
+        <p className={`personal-desc-two ${opacity < 0 && scroll > 2.28 * docHeight ? 'set-absolute' : 'set-fixed'}`}  style={{
           clipPath: `inset(${descTwo}px 0 0 0)`,
           transform: 'clip-path 0.2 ease-out',
-          opacity: `${opacity}`
+          opacity: `${opacity}`,
         }}>
           My projects include 2 games and one full stack app. Both games were developed in Java and Eclipse while the app (and this portfolio) was made in SERN and VS Code.
         </p>
@@ -102,32 +103,29 @@ function App() {
               "For the frontend I used ReactJS and VS Code. Every web page in the Forexpress website (and this one) is responsive. " + 
               "I did this by forcing all animations, text sizes, image/video sizes, and any other element in the webpage to be sized " + 
               "relative to the length and width of the clients window. This way the website works on mobile devices, PCs, and TVs!"
-            } title={"Frontend"} />
-            <div className="center-img">
-            < img src={reactImg} className="img-size" style={{transform: 'translateX(-15vw)'}} />
-            </div>
+            } title={"Frontend"} sideImg={[reactImg, bootLogo]} />
           </div>
           <div className="flex">
             <Forexpress src={expressImg} scroll={scroll} start={1300} end={1700} maximum={100} endx={50} endy={-200 / 6} images={[api1, api2]} text={
               "I created and used 2 REST API's for this project in ExpressJS. One takes the username and returns serialized stock history (currencies traded, " + 
               "time, amount), current balance for each currency, and password. This is used for Login/Signup and User Profile. The second returns " + 
               "ForEx prices for each currency pair, and historical data. Both use HTTP requests."
-            } title={"API"} />
-            <div className="center-img">
+            } title={"API"} sideImg={[expressImg, postmanImg]} />
+            {/* <div className="center-img">
               <img src={expressImg} className="img-size" />
               <img src={postmanImg} className="img-size" />
-              </div>
+              </div> */}
           </div>
           <div className="flex">
             <Forexpress src={nodeLogo} scroll={scroll} start={2100} end={2500} maximum={100} endx={-50} endy={-200 / 6} images={[node1, node2, node3]} text={
               "My backend was created with NodeJS and MySQL. There are 2 databases. One stores user information such as stock history, username/password, and balance. " + 
               "The second stores stock information. This database has a seperate table for each currency pair. Each table contains date and price for the currencies. " + 
               "NodeJS directly posts, puts, deletes, and gets information from the database by executing SQL statements and data is posted, changed, and retrieved with JSON."
-            } title={"Backend"} />
-            <div className="center-img">
+            } title={"Backend"} sideImg={[nodeLogo, sqlLogo]} />
+            {/* <div className="center-img">
               <img src={nodeLogo} className="img-size" style={{transform: 'translateX(-4vw)'}} />
               <img src={sqlLogo} style={{width: '10vw', height: '5vw', transform: 'translateY(-2vh)'}} />
-            </div>
+            </div> */}
           </div>
           <div className="lim-cont">
             <p className="lim-title">Limitations:</p>
@@ -148,7 +146,9 @@ function App() {
 
         </Fade>
         
-        <Contact />
+        <footer>
+          <Contact />
+        </footer>
       </div>
     </div>
     

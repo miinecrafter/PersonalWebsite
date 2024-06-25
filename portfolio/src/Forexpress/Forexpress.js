@@ -10,7 +10,7 @@ import home1 from '../images/Home1.png';
 import {useState, useEffect} from 'react';
 import StackDescription from './StackDescription/StackDescription';
 
-export default function Forexpress({src, scroll, start, end, maximum, endx, endy, images, text, title}) {
+export default function Forexpress({src, scroll, start, end, maximum, endx, endy, images, text, title, sideImg}) {
     const [opacity, setOpacity] = useState(0);
     const [size, setSize] = useState(10);
     const [tx, setTx] = useState(0);
@@ -58,7 +58,7 @@ export default function Forexpress({src, scroll, start, end, maximum, endx, endy
     return (
         <div className="cont">
             {/* <ImageMover src={src} opacity={opacity} size={size} tx={tx} ty={ty} /> */}
-            <StackDescription opacity={opacity} images={images} text={text} title={title} /> 
+            <StackDescription opacity={opacity} images={images} text={text} title={title} sideImg={sideImg} /> 
         </div>     
     );
 }

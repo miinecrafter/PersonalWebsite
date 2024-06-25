@@ -4,7 +4,7 @@ import back from '../../images/backbutton.png';
 
 import {useState, useEffect} from 'react';
 
-export default function StackDescription({opacity, images, text, title}) {
+export default function StackDescription({opacity, images, text, title, sideImg}) {
     const [index, setIndex] = useState(0);
     const [curImg, setCurImg] = useState(1);
     const length = images.length;
@@ -34,24 +34,35 @@ export default function StackDescription({opacity, images, text, title}) {
     }, [index]);
 
     return (
-        <div className="total-cont">
-            <div className="img-select">
-                <div className="center-cont">
-                    <div className="img-cont">
-                        <img src={curImg} className="stack-img" />
-                    </div>
-                    <div className="selector">
-                        <button disabled={buttonDisabled} onClick={() => handleClick(-1)}><img src={back} className="back-button"/></button>
-                        <div disabled={buttonDisabled} className="center">
-                            <p className="stack-index">{index + 1} / {length}</p>
+        <div className="container">
+            <div className="row">
+                <div className="total-cont">
+                    <div className="col-12 col-lg-4 img-select-cont">
+                        <div className="img-select">
+                            <div className="center-cont">
+                                <div className="img-cont">
+                                    <img src={curImg} className="stack-img img-fluid code-img" />
+                                </div>
+                                <div className="selector">
+                                    <button onClick={() => handleClick(-1)}><img src={back} className="back-button"/></button>
+                                    <div disabled={buttonDisabled} className="center">
+                                        <p className="stack-index">{index + 1} / {length}</p>
+                                    </div>
+                                    <button onClick={() => handleClick(1)}><img src={front} className="front-button" /></button>
+                                </div>
+                            </div>
                         </div>
-                        <button onClick={() => handleClick(1)}><img src={front} className="front-button" /></button>
+                    </div>
+                    <div className="col-12 col-lg-4 center-text">
+                        <div className="stack-desc-cont">
+                            <p className="stack-title">{title}</p>
+                            <p className="stack-desc">{text}</p>
+                        </div>
+                    </div>
+                    <div className="col-12 col-lg-4 center-img">
+                        {sideImg.map((image) => <img src={image} className="img img-fluid" />)}
                     </div>
                 </div>
-            </div>
-            <div className="stack-desc-cont">
-                <p className="stack-title">{title}</p>
-                <p className="stack-desc">{text}</p>
             </div>
         </div>
     );

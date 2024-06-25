@@ -15,8 +15,7 @@ import {Fade} from 'react-awesome-reveal';
 
 export default function Intro({scroll}) {
 
-    const clipHeight = 239;
-    const clipHeightTwo = 244;
+    const clipHeight = 210;
     const docHeight = document.documentElement.clientHeight;
 
     // const [scroll, setScroll] = useState(0);
@@ -91,12 +90,14 @@ export default function Intro({scroll}) {
             position: `relative`
           }} />
         </div>
-        <p className="personal-desc" style={{
-          clipPath: `inset(0 0 ${Math.max(scroll - ((clipHeight / 100) * docHeight), 0)}px 0)`,
-          transform: 'clip-path 0.2 ease-out',
-        }}>
-          {descriptionText}
-        </p>
+        <div>
+          <p className={`personal-desc  ${scroll > 2.28 * docHeight ? 'set-absolute' : 'set-fixed'}`} style={{
+            clipPath: `inset(0 0 ${Math.max(scroll - ((clipHeight / 100) * docHeight), 0)}px 0)`,
+            transform: 'clip-path 0.2 ease-out',
+          }}>
+            {descriptionText}
+          </p>
+        </div>
     </div>
     );
 }

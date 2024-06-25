@@ -2,7 +2,7 @@
 .contact-cont{
     background-color: #CFE8EF;
     margin-top: 25vh;
-    height: 40vh;
+    height: fit-content;
 }
 .contact{
     margin-left: 10vw;
