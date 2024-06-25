@@ -91,7 +91,7 @@ export default function Intro({scroll}) {
           }} />
         </div>
         <div>
-          <p className={`personal-desc  ${scroll > 2.28 * docHeight ? 'set-absolute' : 'set-fixed'}`} style={{
+          <p className={`personal-desc  ${scroll > 2.7 * docHeight ? 'set-absolute' : 'set-fixed'}`} style={{
             clipPath: `inset(0 0 ${Math.max(scroll - ((clipHeight / 100) * docHeight), 0)}px 0)`,
             transform: 'clip-path 0.2 ease-out',
           }}>

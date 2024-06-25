@@ -14,8 +14,9 @@
     color: rgb(255, 130, 85);
     margin-bottom: 2vh;
 }
-p:not(.title){
+.subtext{
     font-family: monospace;
     margin-bottom: 1vh;
     letter-spacing: 0.08vw;
+    font-size: 1vw;
 }
