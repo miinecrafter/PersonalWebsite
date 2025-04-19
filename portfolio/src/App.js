@@ -140,7 +140,7 @@ function App() {
             <p className="exp-title">Experience:</p>
             <p className="exp-desc">
               My experience consists of 4 years of Java experience in high school. Through those 4 years I also took AP Computer Science A and CS3 (Data Structures & Algorithms course)
-              which game me 1 year of college credit. I also have experience in competitive programming; I qualified for USA Computing Olympiad gold division with C++.
+              which game me 1 year of college credit. I also have experience in competitive programming; I qualified for USA Computing Olympiad silver division with C++.
             </p>
           </div>
 
